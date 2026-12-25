@@ -1,6 +1,6 @@
 [package]
 name = "gpupress-studio"
-version = "0.2.0"
+version = "1.0.0"
 edition = "2021"
 authors = ["GPUPress Contributors"]
 description = "Free, open-source, GPU-accelerated native Rust video and reel transcoder with Smart Orientation Guard"
