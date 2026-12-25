@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#14161B" stroke="#2D323E" stroke-width="4"/>
+  <!-- Top Precision Press Plate -->
+  <polygon points="62,56 194,56 176,104 80,104" fill="#F4F5F7"/>
+  <!-- Electric Mint Compression Core -->
+  <rect x="46" y="119" width="164" height="18" rx="9" fill="#34D399"/>
+  <!-- Bottom Precision Press Plate -->
+  <polygon points="80,152 176,152 194,200 62,200" fill="#C4CAD4"/>
+</svg>

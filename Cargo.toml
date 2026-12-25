@@ -1,0 +1,27 @@
+[package]
+name = "gpupress-studio"
+version = "0.2.0"
+edition = "2021"
+authors = ["GPUPress Contributors"]
+description = "Free, open-source, GPU-accelerated native Rust video and reel transcoder with Smart Orientation Guard"
+license = "MIT"
+repository = "https://github.com/Bas1cVisuals/GPUPress-Studio"
+
+[[bin]]
+name = "gpupress"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.31"
+egui = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+uuid = { version = "1", features = ["v4"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
