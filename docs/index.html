@@ -4,71 +4,161 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GPUPress Studio — Native Rust GPU Video &amp; Reel Transcoder</title>
-  <meta name="description" content="Free, open-source native Rust GPU video &amp; reel transcoder with Smart Orientation Guard. Never flip your vertical Reels. ~3.7 MB installer for Windows x64." />
+  <meta name="description" content="Free, open-source native Rust GPU video &amp; reel transcoder with Smart Orientation Guard. Compress 4K videos and 9:16 Reels via NVIDIA NVENC without flipping orientation or losing quality. ~3.7 MB Windows x64 installer." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GPUPress Studio · BAS1C VISUALS" />
   <meta property="og:title" content="GPUPress Studio — Native Rust GPU Video &amp; Reel Transcoder" />
-  <meta property="og:description" content="Compress 4K videos &amp; 9:16 Reels using NVIDIA NVENC without flipping orientation or losing quality." />
+  <meta property="og:description" content="Compress 4K videos &amp; 9:16 Reels using NVIDIA NVENC without flipping orientation or losing quality. 20 creator presets, atomic .partial safety, zero telemetry." />
   <meta property="og:url" content="https://gpupress.bas1cvisuals.online/" />
+  <meta property="og:image" content="https://gpupress.bas1cvisuals.online/screenshots/01-queue-workflow.png" />
+  <meta property="og:image:alt" content="GPUPress Studio Queue Workflow interface showcase" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GPUPress Studio — Native Rust GPU Video &amp; Reel Transcoder" />
+  <meta name="twitter:description" content="Free native Rust video &amp; reel transcoder with Smart Orientation Guard, 20 presets, and NVIDIA NVENC acceleration." />
+  <meta name="twitter:image" content="https://gpupress.bas1cvisuals.online/screenshots/01-queue-workflow.png" />
   <link rel="canonical" href="https://gpupress.bas1cvisuals.online/" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <style>
-    :root { --bg:#0d0e11; --surf:#111318; --card:#14161c; --elev:#1b1f27; --bd:#242934; --bd2:#353d4e; --txt:#f4f5f7; --muted:#9aa3b2; --dim:#6c7587; --ok:#34d399; --sky:#38bdf8; --rose:#f0a6cb; --rose-bg:rgba(219,97,162,.14); --rose-bd:rgba(219,97,162,.34); }
+    :root {
+      --bg: #0d0e11; --surf: #111318; --card: #14161c; --elev: #1b1f27;
+      --bd: #242934; --bd2: #353d4e; --txt: #f4f5f7; --muted: #9aa3b2; --dim: #6c7587;
+      --ok: #34d399; --sky: #38bdf8; --violet: #c4b5fd; --amber: #fbbf24;
+      --rose: #f0a6cb; --rose-bg: rgba(219,97,162,.14); --rose-bd: rgba(219,97,162,.34);
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--txt); }
-    body { margin: 0; font-family: "Inter","Segoe UI",system-ui,sans-serif; line-height: 1.55; background: var(--bg); color: var(--txt); }
-    .glow { position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(820px 360px at 50% -120px, rgba(52,211,153,.11), transparent 70%), radial-gradient(640px 280px at 82% 20%, rgba(56,189,248,.07), transparent 70%); }
+    body { margin: 0; font-family: "Inter","Segoe UI",system-ui,sans-serif; line-height: 1.6; background: var(--bg); color: var(--txt); }
+    .glow { position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(860px 380px at 50% -130px, rgba(52,211,153,.12), transparent 70%), radial-gradient(640px 300px at 84% 18%, rgba(56,189,248,.07), transparent 70%), radial-gradient(520px 320px at 14% 70%, rgba(196,181,253,.05), transparent 70%); }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
     a { color: #7dd3fc; text-decoration: none; }
-    header { position: sticky; top: 0; z-index: 30; background: rgba(13,14,17,.84); backdrop-filter: blur(14px); border-bottom: 1px solid #1d212b; }
+    a:hover { text-decoration: underline; }
+    code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-size: 0.9em; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; color: #e2e8f0; }
+
+    header { position: sticky; top: 0; z-index: 30; background: rgba(13,14,17,.86); backdrop-filter: blur(14px); border-bottom: 1px solid #1d212b; }
     .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--txt); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--txt); text-decoration: none; }
+    .brand:hover { text-decoration: none; }
     .brand img { width: 30px; height: 30px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 13px; }
+    .nav-links a { color: var(--muted); font-weight: 500; text-decoration: none; }
+    .nav-links a:hover { color: var(--txt); }
     .ver { font-size: 11px; color: #6ee7b7; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.3); padding: 1px 8px; border-radius: 999px; font-weight: 600; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 15px; border-radius: 10px; border: 1px solid var(--bd); background: var(--elev); color: var(--txt); font-size: 13px; font-weight: 600; }
-    .btn:hover { border-color: var(--bd2); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 15px; border-radius: 10px; border: 1px solid var(--bd); background: var(--elev); color: var(--txt); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; transition: border-color .15s, transform .15s, background .15s; }
+    .btn:hover { border-color: var(--bd2); text-decoration: none; transform: translateY(-1px); }
     .btn-primary { background: linear-gradient(90deg, #10b981, #0ea5e9); border: none; color: #071012; }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-sponsor { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose); }
     .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
     .btn-lg { padding: 12px 20px; font-size: 14px; }
-    .hero { padding: 60px 0 34px; text-align: center; }
+
+    .hero { padding: 56px 0 28px; text-align: center; }
     .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #6ee7b7; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.28); margin-bottom: 16px; }
-    h1 { margin: 0 auto 12px; max-width: 780px; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.03em; }
-    .lead { margin: 0 auto 24px; max-width: 660px; font-size: 16.5px; color: var(--muted); }
+    h1 { margin: 0 auto 14px; max-width: 820px; font-size: clamp(32px, 5vw, 54px); line-height: 1.07; letter-spacing: -0.03em; }
+    .lead { margin: 0 auto 24px; max-width: 700px; font-size: 16.5px; color: var(--muted); }
     .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .banner { margin-top: 30px; border-radius: 16px; overflow: hidden; border: 1px solid var(--bd); }
-    .banner img { width: 100%; display: block; }
+    .meta-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; font-size: 12.5px; color: var(--dim); align-items: center; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .stat { background: var(--card); border: 1px solid var(--bd); border-radius: 13px; padding: 16px 14px; text-align: center; }
+    .stat strong { display: block; font-size: 20px; color: var(--txt); letter-spacing: -0.02em; }
+    .stat span { font-size: 12px; color: var(--muted); }
+
     section { padding: 48px 0; }
-    .head { text-align: center; max-width: 640px; margin: 0 auto 28px; }
+    .head { text-align: center; max-width: 680px; margin: 0 auto 28px; }
     .eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ok); font-weight: 700; margin-bottom: 6px; }
-    h2 { margin: 0 0 8px; font-size: clamp(23px, 3vw, 32px); letter-spacing: -0.02em; }
+    h2 { margin: 0 0 8px; font-size: clamp(23px, 3vw, 33px); letter-spacing: -0.02em; }
     .head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    .shot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .shot-card { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; overflow: hidden; transition: border-color .18s, transform .18s; cursor: zoom-in; padding: 0; text-align: left; color: inherit; font: inherit; }
+    .shot-card:hover { border-color: rgba(52,211,153,.5); transform: translateY(-2px); }
+    .shot-card img { width: 100%; display: block; aspect-ratio: 1200 / 720; object-fit: cover; background: #0d0e11; }
+    .shot-cap { padding: 12px 15px; border-top: 1px solid var(--bd); font-size: 12.5px; color: var(--muted); }
+    .shot-cap strong { color: var(--txt); display: block; margin-bottom: 2px; font-size: 13.5px; }
+    .shot-note { text-align: center; font-size: 12px; color: var(--dim); margin-top: 12px; }
+
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 22px; }
-    .card h3 { margin: 0 0 7px; font-size: 15.5px; }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; }
     .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .flow-step { background: var(--card); border: 1px solid var(--bd); border-radius: 13px; padding: 16px; position: relative; }
+    .flow-num { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; color: var(--ok); text-transform: uppercase; margin-bottom: 6px; }
+    .flow-step h4 { margin: 0 0 5px; font-size: 14px; color: var(--txt); }
+    .flow-step p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    .filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+    .pill { background: var(--elev); border: 1px solid var(--bd); color: var(--muted); padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .pill.active { background: rgba(52,211,153,.14); border-color: rgba(52,211,153,.45); color: #6ee7b7; }
+
     .table-wrap { overflow-x: auto; border: 1px solid var(--bd); border-radius: 14px; background: var(--card); }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #1e232e; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+    th, td { padding: 11px 15px; text-align: left; border-bottom: 1px solid #1e232e; }
     th { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); background: var(--surf); }
     tr:last-child td { border-bottom: none; }
+    .tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--bd2); color: var(--muted); }
+    .tag-ok { color: #6ee7b7; border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.1); }
+    .tag-v { color: var(--violet); border-color: rgba(196,181,253,.35); background: rgba(196,181,253,.1); }
+    .tag-s { color: #93c5fd; border-color: rgba(147,197,253,.35); background: rgba(147,197,253,.1); }
+
+    .cmd-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #0a0b0e; border: 1px solid var(--bd); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+    .cmd-box code { background: none; border: none; padding: 0; font-size: 13.5px; color: #6ee7b7; }
+
+    .faq { display: flex; flex-direction: column; gap: 10px; max-width: 820px; margin: 0 auto; }
+    .faq details { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 14px 18px; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .faq summary::after { content: "+"; color: var(--ok); font-size: 18px; font-weight: 400; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+
     .ad-slot { margin: 22px auto; min-height: 82px; border-radius: 13px; border: 1px solid rgba(219,97,162,.22); background: linear-gradient(90deg, rgba(219,97,162,.06), rgba(52,211,153,.04)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 16px; text-align: center; }
     .ad-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 700; }
     .ad-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: #d4dae5; }
     .support { background: linear-gradient(135deg, rgba(219,97,162,.08), rgba(52,211,153,.05)); border: 1px solid rgba(219,97,162,.24); border-radius: 16px; padding: 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
     .support h3 { margin: 0 0 5px; font-size: 20px; }
     .support p { margin: 0; color: var(--muted); max-width: 560px; font-size: 13.5px; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(7,8,11,.92); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1180px; width: 100%; position: relative; }
+    .lightbox-inner img { width: 100%; max-height: 82vh; object-fit: contain; border-radius: 14px; border: 1px solid var(--bd2); display: block; background: #0d0e11; }
+    .lightbox-cap { margin-top: 10px; text-align: center; font-size: 13.5px; color: var(--muted); }
+    .lightbox-close { position: absolute; top: -42px; right: 0; background: var(--elev); color: var(--txt); border: 1px solid var(--bd2); border-radius: 999px; width: 34px; height: 34px; font-size: 18px; cursor: pointer; }
+
     footer { border-top: 1px solid #1d212b; padding: 30px 0 38px; color: var(--dim); font-size: 12.5px; }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
     .foot-links a { color: var(--muted); }
-    @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .grid-3, .flow { grid-template-columns: 1fr 1fr; }
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .shot-grid, .grid-3, .grid-2, .flow { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="glow"></div>
   <header>
     <div class="wrap nav">
-      <a href="#top" class="brand"><img src="assets/icon.svg" alt="GPUPress Studio" /><span>GPUPress Studio</span><span class="ver" id="navVer">v1.0.0</span></a>
+      <a href="#top" class="brand">
+        <img src="assets/icon.svg" alt="GPUPress Studio" />
+        <span>GPUPress Studio</span>
+        <span class="ver" id="navVer">v1.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#visuals">Visuals</a>
+        <a href="#orientation">Orientation Guard</a>
+        <a href="#presets">Presets</a>
+        <a href="#manual">Manual Mode</a>
+        <a href="#faq">FAQ</a>
+      </nav>
       <div style="display:flex;gap:8px;align-items:center;">
         <a href="https://www.patreon.com/RiteshBera" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sponsor">♥ Patreon</a>
         <a href="https://github.com/Bas1cVisuals/GPUPress-Studio" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
@@ -79,25 +169,91 @@
   <main id="top">
     <div class="hero">
       <div class="wrap">
-        <div class="badge">Native Rust (~4.9 MB) · NVIDIA NVENC · Smart Orientation Guard</div>
+        <div class="badge">Native Rust · NVIDIA NVENC + CPU Fallback · Smart Orientation Guard</div>
         <h1>Shrink videos &amp; Reels without flipping orientation.</h1>
-        <p class="lead">Fast, free, open-source GPU video transcoder for Windows x64 — master <strong>4K/1080p horizontal videos</strong> &amp; <strong>9:16 vertical Reels</strong> with FFprobe-verified orientation lock and zero telemetry.</p>
+        <p class="lead">
+          Fast, free, open-source native Rust video &amp; reel transcoder for Windows x64. Master <strong>4K/1080p horizontal videos</strong> and <strong>9:16 vertical Reels</strong> at GPU speed — with FFprobe-verified orientation lock, 20 curated presets, atomic <code>.partial</code> writes, and zero telemetry.
+        </p>
         <div class="cta-row">
           <a id="setupBtn" href="https://github.com/Bas1cVisuals/GPUPress-Studio/releases/download/v1.0.0/GPUPress-Setup-v1.0.0.exe" class="btn btn-primary btn-lg">Download Installer (3.7 MB)</a>
           <a id="portBtn" href="https://github.com/Bas1cVisuals/GPUPress-Studio/releases/download/v1.0.0/GPUPress-v1.0.0-windows-x64.exe" class="btn btn-lg">Portable EXE (4.9 MB)</a>
+          <a href="https://bas1cvisuals.online/gpupress-studio" class="btn btn-lg">BAS1C VISUALS Page</a>
         </div>
+        <div class="meta-strip">
+          <span>Windows 10 / 11 (x64)</span><span>·</span>
+          <span>MIT License</span><span>·</span>
+          <a href="https://github.com/Bas1cVisuals/GPUPress-Studio/releases/latest" target="_blank" rel="noopener noreferrer">Release Notes</a>
+          <button type="button" class="btn btn-sm" id="copyShaBtn" hidden>Copy SHA-256</button>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><strong>~4.9 MB</strong><span>Standalone Rust EXE</span></div>
+          <div class="stat"><strong>20 Presets</strong><span>5 Creator Categories</span></div>
+          <div class="stat"><strong>NVENC</strong><span>H.264 · HEVC 10 · AV1</span></div>
+          <div class="stat"><strong>0%</strong><span>Ads, Accounts or Telemetry</span></div>
+        </div>
+
         <div class="ad-slot" data-slot="heroBanner"></div>
-        <div class="banner"><img src="assets/banner.svg" alt="GPUPress Studio Banner" /></div>
       </div>
     </div>
 
-    <section id="features">
+    <section id="visuals">
       <div class="wrap">
-        <div class="head"><div class="eyebrow">Built for Creators</div><h2>Zero sideways Reels. Maximum GPU speed.</h2></div>
-        <div class="grid-3">
-          <div class="card"><h3>Smart Orientation Guard</h3><p>Detects <code>-90°</code> Display Matrix rotation tags, routes through <code>NVENC Upright</code>, clears rotation metadata, and verifies aspect ratio via FFprobe.</p></div>
-          <div class="card"><h3>Tiny Native Rust Binary</h3><p>~4.9 MB standalone EXE, instant launch, zero Python/Qt runtime, atomic <code>.partial</code> writes, zero ads or telemetry.</p></div>
-          <div class="card"><h3>Pro Preset Suite + Manual</h3><p>Adaptive Master, Reel 9:16, Video 16:9, Turbo GPU Draft, ProRes/DNxHR proxies, plus full CQ 14–32, p1–p7 &amp; HDR metadata controls.</p></div>
+        <div class="head">
+          <div class="eyebrow">Interface &amp; Pipeline Visuals</div>
+          <h2>Calm dark workspace engineered for creators</h2>
+          <p>Click any visual to inspect full resolution. Clean monochrome chrome puts orientation badges, live GPU status, and before/after file savings front and center.</p>
+        </div>
+        <div class="shot-grid">
+          <button type="button" class="shot-card" data-full="screenshots/01-queue-workflow.png" data-caption="Queue Workflow — Drag &amp; drop Reels or Videos with upright thumbnails, 9:16 REEL / 16:9 VIDEO badges, live encoding speed, SAVING TO bar, and quick preset pills.">
+            <img src="screenshots/01-queue-workflow.png" alt="GPUPress Studio Queue Workflow showcase" loading="eager" />
+            <div class="shot-cap"><strong>Queue Workflow</strong>Drag &amp; drop clips or folders, upright aspect badges, live fps &amp; speed, and exact before/after MB savings.</div>
+          </button>
+          <button type="button" class="shot-card" data-full="screenshots/02-orientation-guard.png" data-caption="Smart Orientation Guard — Why typical FFmpeg CUDA pipelines (scale_cuda) leave rotated smartphone Reels sideways vs. GPUPress's NVENC Upright routing and FFprobe verification.">
+            <img src="screenshots/02-orientation-guard.png" alt="GPUPress Studio Smart Orientation Guard showcase" loading="lazy" />
+            <div class="shot-cap"><strong>Smart Orientation Guard</strong>Routes rotated <code>-90°</code> Reels off <code>scale_cuda</code> through <code>NVENC Upright</code> so exports never land sideways.</div>
+          </button>
+          <button type="button" class="shot-card" data-full="screenshots/03-presets-manual.png" data-caption="Preset Suite &amp; Manual Encoder — 20 curated creator presets plus full CQ 14–32, p1–p7 speed, resolution caps (never upscales), and HDR metadata controls.">
+            <img src="screenshots/03-presets-manual.png" alt="GPUPress Studio Preset Suite and Manual Encoder showcase" loading="lazy" />
+            <div class="shot-cap"><strong>Preset Suite &amp; Manual Mode</strong>One-click Adaptive, Reel, Video, Turbo, and ProRes/DNxHR presets plus granular CQ 14–32 &amp; HDR controls.</div>
+          </button>
+          <button type="button" class="shot-card" data-full="screenshots/04-config-hardware.png" data-caption="Hardware Diagnostics &amp; Config — Auto-detected NVENC capabilities, fixed or beside-source output mode, collision-safe suffixing, and 4-step post-encode validation gate.">
+            <img src="screenshots/04-config-hardware.png" alt="GPUPress Studio Hardware Diagnostics and Config showcase" loading="lazy" />
+            <div class="shot-cap"><strong>Hardware Diagnostics &amp; Config</strong>Live GPU/FFmpeg detection, persistent <code>%APPDATA%\GPUPress\settings.json</code>, and atomic validation gate.</div>
+          </button>
+        </div>
+        <p class="shot-note">Showcase visuals faithfully illustrate GPUPress Studio's actual <code>egui</code> workspace layout, palette, and <code>src/planner.rs</code> pipeline.</p>
+      </div>
+    </section>
+
+    <section id="orientation">
+      <div class="wrap">
+        <div class="head">
+          <div class="eyebrow">Core Engineering</div>
+          <h2>Zero sideways Reels. Guaranteed by four checks.</h2>
+          <p>iPhone and Android vertical videos store raw pixels sideways with a <code>-90°</code> Display Matrix tag. Standard FFmpeg <code>scale_cuda</code> ignores <code>-autorotate</code>. GPUPress detects, routes, encodes, and verifies every file automatically.</p>
+        </div>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-num">Step 01</div>
+            <h4>FFprobe Scan</h4>
+            <p>Reads Display Matrix rotation, coded dimensions, HDR transfer (<code>PQ</code>/<code>HLG</code>/Dolby Vision), VFR/CFR frame rate, and audio stream.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 02</div>
+            <h4>Smart Route</h4>
+            <p>Rotated clips take <code>NVENC Upright</code> (baked upright + Lanczos + GPU encode). Unrotated clips run full <code>NVDEC + scale_cuda + NVENC</code>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 03</div>
+            <h4>Atomic .partial</h4>
+            <p>Encodes into a UUID-isolated <code>.partial</code> file in the target directory. Cancelling or failing removes the temp file cleanly.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 04</div>
+            <h4>Verify &amp; Finalize</h4>
+            <p>FFprobe verifies exact size, orientation lock, <code>≤ 2%</code> aspect drift, cleared rotation, codec, audio, and duration before atomic rename.</p>
+          </div>
         </div>
         <div class="ad-slot" data-slot="midBanner"></div>
       </div>
@@ -105,18 +261,105 @@
 
     <section id="presets">
       <div class="wrap">
-        <div class="head"><div class="eyebrow">Preset Suite</div><h2>Ready-made pipelines for every delivery target</h2></div>
+        <div class="head">
+          <div class="eyebrow">Preset Suite (20 Built-In)</div>
+          <h2>Ready-made pipelines for every delivery target</h2>
+          <p>Every preset enforces Orientation Lock and No Upscaling. Quality presets (<code>p4–p7</code>) enable Spatial AQ for cleaner gradients and skin tones; Turbo presets stay lean for raw speed.</p>
+        </div>
+        <div class="filter-row" role="tablist" aria-label="Filter presets">
+          <button type="button" class="pill active" data-cat="all">All (20)</button>
+          <button type="button" class="pill" data-cat="master">Adaptive Master (3)</button>
+          <button type="button" class="pill" data-cat="vertical">Reel 9:16 (4)</button>
+          <button type="button" class="pill" data-cat="horizontal">Video 16:9 (5)</button>
+          <button type="button" class="pill" data-cat="turbo">Turbo GPU (2)</button>
+          <button type="button" class="pill" data-cat="editing">Edit / Pro (6)</button>
+        </div>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Category</th><th>Presets</th><th>Best For</th></tr></thead>
+          <table id="presetTable">
+            <thead>
+              <tr><th>Category</th><th>Preset Name</th><th>Spec</th><th>HDR Safe</th></tr>
+            </thead>
             <tbody>
-              <tr><td><strong>Adaptive Master</strong></td><td>Master 1080p H.264 · Master 4K HEVC 10-bit · Master 4K AV1</td><td>Horizontal &amp; vertical with Spatial AQ</td></tr>
-              <tr><td><strong>Reel 9:16</strong></td><td>Vertical 1080p Fast/Master · Vertical 4K HEVC/AV1</td><td>Instagram Reels, Shorts, TikTok, WhatsApp</td></tr>
-              <tr><td><strong>Video 16:9</strong></td><td>Horizontal 1080p · 1440p/4K YouTube · 4K AV1 Archive</td><td>YouTube &amp; client delivery</td></tr>
-              <tr><td><strong>Turbo GPU</strong></td><td>Turbo Draft 1080p (p2) · 720p (p1)</td><td>Fast review exports</td></tr>
-              <tr><td><strong>Edit / Pro</strong></td><td>H.264 Proxy · ProRes Proxy/LT/422 · DNxHR SQ/HQ</td><td>Smooth NLE timeline scrubbing</td></tr>
+              <tr data-cat="master"><td><span class="tag tag-ok">Master</span></td><td><strong>Master 1080p — H.264</strong></td><td>Adaptive H/V · CQ 17 · <code>p6</code> · Spatial AQ</td><td>—</td></tr>
+              <tr data-cat="master"><td><span class="tag tag-ok">Master</span></td><td><strong>Master 4K — HEVC 10-bit</strong></td><td>Adaptive H/V · CQ 18 · <code>p6</code> · <code>main10</code></td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="master"><td><span class="tag tag-ok">Master</span></td><td><strong>Master 4K — AV1 Next-Gen</strong></td><td>Adaptive H/V · CQ 22 · <code>p6</code> · Smallest 4K</td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="vertical"><td><span class="tag tag-v">Reel 9:16</span></td><td><strong>Vertical 1080p — Fast</strong></td><td>9:16 · H.264 · CQ 20 · <code>p4</code> · Reels/Shorts</td><td>—</td></tr>
+              <tr data-cat="vertical"><td><span class="tag tag-v">Reel 9:16</span></td><td><strong>Vertical 1080p — Master</strong></td><td>9:16 · H.264 · CQ 17 · <code>p6</code> · Spatial AQ</td><td>—</td></tr>
+              <tr data-cat="vertical"><td><span class="tag tag-v">Reel 9:16</span></td><td><strong>Vertical 4K — HEVC Master</strong></td><td>9:16 · HEVC 10-bit · CQ 18 · <code>p6</code></td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="vertical"><td><span class="tag tag-v">Reel 9:16</span></td><td><strong>Vertical 4K — AV1 Next-Gen</strong></td><td>9:16 · AV1 · CQ 22 · <code>p6</code></td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="horizontal"><td><span class="tag tag-s">Video 16:9</span></td><td><strong>Horizontal 1080p — Fast</strong></td><td>16:9 · H.264 · CQ 20 · <code>p4</code></td><td>—</td></tr>
+              <tr data-cat="horizontal"><td><span class="tag tag-s">Video 16:9</span></td><td><strong>Horizontal 1080p — Master</strong></td><td>16:9 · H.264 · CQ 17 · <code>p6</code> · Spatial AQ</td><td>—</td></tr>
+              <tr data-cat="horizontal"><td><span class="tag tag-s">Video 16:9</span></td><td><strong>Horizontal 1440p — YouTube (HEVC)</strong></td><td>16:9 · HEVC · CQ 18 · <code>p6</code></td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="horizontal"><td><span class="tag tag-s">Video 16:9</span></td><td><strong>Horizontal 4K — YouTube Master</strong></td><td>16:9 · HEVC · CQ 17 · <code>p6</code></td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="horizontal"><td><span class="tag tag-s">Video 16:9</span></td><td><strong>Horizontal 4K — AV1 Archive</strong></td><td>16:9 · AV1 · CQ 20 · <code>p6</code></td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="turbo"><td><span class="tag">Turbo GPU</span></td><td><strong>Turbo GPU Draft — 1080p</strong></td><td>H.264 · CQ 22 · <code>p2</code> · Fast review</td><td>—</td></tr>
+              <tr data-cat="turbo"><td><span class="tag">Turbo GPU</span></td><td><strong>Turbo GPU Draft — 720p</strong></td><td>H.264 · CQ 23 · <code>p1</code> · Peak throughput</td><td>—</td></tr>
+              <tr data-cat="editing"><td><span class="tag">Edit / Pro</span></td><td><strong>H.264 Proxy 1080p</strong></td><td>Short GOP 15 · CQ 22 · <code>p4</code> · Smooth scrub</td><td>—</td></tr>
+              <tr data-cat="editing"><td><span class="tag">Edit / Pro</span></td><td><strong>ProRes Proxy (MOV)</strong></td><td>10-bit 4:2:2 · <code>prores_ks</code> · 1080p CPU</td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="editing"><td><span class="tag">Edit / Pro</span></td><td><strong>ProRes LT (MOV)</strong></td><td>10-bit 4:2:2 · Source Res · CPU</td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="editing"><td><span class="tag">Edit / Pro</span></td><td><strong>ProRes 422 (MOV)</strong></td><td>10-bit 4:2:2 · Source Res · CPU</td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="editing"><td><span class="tag">Edit / Pro</span></td><td><strong>DNxHR SQ (MOV)</strong></td><td>Avid / DaVinci · Source Res · CPU</td><td><span class="tag tag-ok">Yes</span></td></tr>
+              <tr data-cat="editing"><td><span class="tag">Edit / Pro</span></td><td><strong>DNxHR HQ (MOV)</strong></td><td>High-quality edit master · Source Res · CPU</td><td><span class="tag tag-ok">Yes</span></td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="manual">
+      <div class="wrap">
+        <div class="head">
+          <div class="eyebrow">Manual Control &amp; Setup</div>
+          <h2>Power controls when you want them</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Manual Encoder Mode</h3>
+            <p>Pick <code>H.264</code>, <code>HEVC</code>, or <code>AV1</code> (auto-disabled if unsupported), cap resolution (<code>Source</code>–<code>4K</code>, never upscales), tune <code>CQ 14–32</code> and <code>p1–p7</code>, lock <code>30/60 fps</code>, choose <code>Auto Copy</code> or <code>AAC 128–320k</code>, and pick <code>MP4</code>, <code>MOV</code>, or <code>MKV</code>.</p>
+          </div>
+          <div class="card">
+            <h3>HDR &amp; Dolby Vision Safety</h3>
+            <p>Preserves 10-bit <code>PQ</code> / <code>HLG</code> metadata via <code>p010le</code> and <code>main10</code> with original color primaries, transfer, space, and range. Safely blocks Dolby Vision re-encodes instead of silently stripping dynamic RPU data.</p>
+          </div>
+          <div class="card">
+            <h3>Zero-Surprise Config</h3>
+            <p>Choose a fixed output folder (default <code>Videos\GPUPress</code>) or save beside source files, customize filename suffix (<code>_gpupress</code>), keep collision-safe auto-numbering, and persist everything in <code>%APPDATA%\GPUPress\settings.json</code>.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <h3 style="margin-bottom:4px;">One-Time FFmpeg Setup</h3>
+          <p>GPUPress drives your system <code>ffmpeg</code> and <code>ffprobe</code> directly (or reads them from a local <code>bin\</code> folder beside <code>gpupress.exe</code>), keeping the app tiny and easy to keep up to date.</p>
+          <div class="cmd-box">
+            <code id="ffmpegCmd">winget install Gyan.FFmpeg</code>
+            <button type="button" class="btn btn-sm" id="copyCmdBtn">Copy command</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does GPUPress Studio work without an NVIDIA GPU?</summary>
+            <p>Yes. When no NVIDIA GPU or NVENC encoder is detected, GPUPress automatically falls back to CPU software encoders (<code>libx264</code>, <code>libx265</code>, <code>prores_ks</code>, <code>dnxhd</code>). AV1 hardware encoding requires an AV1-NVENC-capable GPU such as RTX 40/50 series.</p>
+          </details>
+          <details>
+            <summary>Which video containers can I compress?</summary>
+            <p>Drop in <code>.mp4</code>, <code>.mov</code>, <code>.mkv</code>, <code>.m4v</code>, <code>.avi</code>, <code>.webm</code>, <code>.ts</code>, <code>.mts</code>, or <code>.m2ts</code> — individually or entire folders at once.</p>
+          </details>
+          <details>
+            <summary>Why is FFmpeg installed separately instead of bundled?</summary>
+            <p>External FFmpeg keeps GPUPress Studio at ~3.7 MB (installer) / ~4.9 MB (portable) and lets you update codecs anytime with <code>winget upgrade Gyan.FFmpeg</code>. You can also place <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> in a <code>bin\</code> folder beside <code>gpupress.exe</code>.</p>
+          </details>
+          <details>
+            <summary>Is GPUPress Studio safe and private?</summary>
+            <p>Yes. It runs 100% locally and offline with zero telemetry, zero accounts, and zero shell-interpolated commands. Every output is written to an atomic <code>.partial</code> file and verified by FFprobe before replacing the final name.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -127,7 +370,7 @@
           <div>
             <div class="eyebrow" style="color:var(--rose);">Support Development</div>
             <h3>Keep GPUPress Studio free &amp; open source</h3>
-            <p>Built independently by <strong>BAS1C VISUALS</strong> (Ritesh Bera). Support future GPU presets, codecs, and updates on Patreon or GitHub Sponsors.</p>
+            <p>Built independently by <strong>BAS1C VISUALS</strong> (Ritesh Bera). Support future GPU backends (AMF / QuickSync), presets, and updates on Patreon or GitHub Sponsors.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a href="https://www.patreon.com/RiteshBera" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-sponsor">♥ Support on Patreon</a>
@@ -143,32 +386,122 @@
       <span>© 2026 GPUPress Studio · BAS1C VISUALS · MIT License</span>
       <div class="foot-links">
         <a href="https://bas1cvisuals.online/apps">All Apps</a>
+        <a href="https://bas1cvisuals.online/gpupress-studio">BAS1C VISUALS Page</a>
         <a href="https://omnigrab.bas1cvisuals.online/">OmniGrab</a>
         <a href="https://bloomstudio.bas1cvisuals.online/">Bloom Studio</a>
+        <a href="https://github.com/Bas1cVisuals/GPUPress-Studio/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
         <a href="privacy.html">Privacy</a>
       </div>
     </div>
   </footer>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lbClose" aria-label="Close preview">×</button>
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-cap" id="lbCap"></div>
+    </div>
+  </div>
+
   <script src="assets/ads-config.js"></script>
   <script>
     (function () {
-      fetch("https://api.github.com/repos/Bas1cVisuals/GPUPress-Studio/releases/latest")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((rel) => {
-          if (!rel || !rel.tag_name) return;
-          document.getElementById("navVer").textContent = rel.tag_name;
-          const assets = Array.isArray(rel.assets) ? rel.assets : [];
-          const setup = assets.find((a) => /setup.*\.exe$/i.test(a.name || ""));
-          const port = assets.find((a) => !/setup/i.test(a.name || "") && /\.exe$/i.test(a.name || ""));
-          if (setup && setup.browser_download_url) {
-            const b = document.getElementById("setupBtn"); b.href = setup.browser_download_url; b.textContent = `Download ${rel.tag_name} Installer (${(setup.size/1048576).toFixed(1)} MB)`;
+      // Live GitHub release sync with sessionStorage cache
+      const shaBtn = document.getElementById("copyShaBtn");
+      function applyRelease(rel) {
+        if (!rel || !rel.tag_name) return;
+        document.getElementById("navVer").textContent = rel.tag_name;
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        const setup = assets.find((a) => /setup.*\.exe$/i.test(a.name || ""));
+        const port = assets.find((a) => !/setup/i.test(a.name || "") && /\.exe$/i.test(a.name || ""));
+        if (setup && setup.browser_download_url) {
+          const b = document.getElementById("setupBtn");
+          b.href = setup.browser_download_url;
+          b.textContent = "Download " + rel.tag_name + " Installer (" + (setup.size / 1048576).toFixed(1) + " MB)";
+          if (shaBtn && typeof setup.digest === "string" && setup.digest) {
+            shaBtn.setAttribute("data-sha", setup.digest.replace(/^sha256:/i, ""));
+            shaBtn.hidden = false;
           }
-          if (port && port.browser_download_url) {
-            const p = document.getElementById("portBtn"); p.href = port.browser_download_url; p.textContent = `Portable (${(port.size/1048576).toFixed(1)} MB)`;
-          }
-        }).catch(() => {});
+        }
+        if (port && port.browser_download_url) {
+          const p = document.getElementById("portBtn");
+          p.href = port.browser_download_url;
+          p.textContent = "Portable EXE (" + (port.size / 1048576).toFixed(1) + " MB)";
+        }
+      }
 
+      try {
+        const cached = JSON.parse(sessionStorage.getItem("gp_gh_latest") || "null");
+        if (cached && Date.now() - cached.ts < 600000 && cached.data) {
+          applyRelease(cached.data);
+        } else {
+          fetch("https://api.github.com/repos/Bas1cVisuals/GPUPress-Studio/releases/latest")
+            .then((r) => (r.ok ? r.json() : null))
+            .then((rel) => {
+              if (!rel) return;
+              try { sessionStorage.setItem("gp_gh_latest", JSON.stringify({ ts: Date.now(), data: rel })); } catch (e) {}
+              applyRelease(rel);
+            }).catch(() => {});
+        }
+      } catch (e) {}
+
+      // Copy SHA-256
+      if (shaBtn) {
+        shaBtn.addEventListener("click", () => {
+          const sha = shaBtn.getAttribute("data-sha") || "";
+          if (!sha || !navigator.clipboard) return;
+          navigator.clipboard.writeText(sha).then(() => {
+            shaBtn.textContent = "SHA-256 Copied";
+            setTimeout(() => { shaBtn.textContent = "Copy SHA-256"; }, 2000);
+          }).catch(() => {});
+        });
+      }
+
+      // Copy FFmpeg command
+      const copyCmdBtn = document.getElementById("copyCmdBtn");
+      if (copyCmdBtn) {
+        copyCmdBtn.addEventListener("click", () => {
+          const cmd = document.getElementById("ffmpegCmd").textContent;
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(cmd).then(() => {
+            copyCmdBtn.textContent = "Copied ✓";
+            setTimeout(() => { copyCmdBtn.textContent = "Copy command"; }, 1800);
+          }).catch(() => {});
+        });
+      }
+
+      // Preset category filter
+      const pills = document.querySelectorAll(".pill[data-cat]");
+      const rows = document.querySelectorAll("#presetTable tbody tr");
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const cat = pill.getAttribute("data-cat");
+          pills.forEach((x) => x.classList.toggle("active", x === pill));
+          rows.forEach((tr) => {
+            tr.style.display = (cat === "all" || tr.getAttribute("data-cat") === cat) ? "" : "none";
+          });
+        });
+      });
+
+      // Lightbox
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      const closeLb = () => { lb.classList.remove("open"); lbImg.src = ""; };
+      document.querySelectorAll(".shot-card[data-full]").forEach((card) => {
+        card.addEventListener("click", () => {
+          lbImg.src = card.getAttribute("data-full");
+          lbImg.alt = card.querySelector("img").alt;
+          lbCap.textContent = card.getAttribute("data-caption") || "";
+          lb.classList.add("open");
+        });
+      });
+      document.getElementById("lbClose").addEventListener("click", closeLb);
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+
+      // Ad/House sponsor slots
       const cfg = window.GPUPRESS_ADS || { enabled: false };
       document.querySelectorAll(".ad-slot[data-slot]").forEach((el) => {
         const meta = (cfg.slots && cfg.slots[el.getAttribute("data-slot")]) || {};
@@ -177,7 +510,7 @@
         const lbl = document.createElement("div"); lbl.className = "ad-lbl"; lbl.textContent = meta.label || "Support";
         const row = document.createElement("div"); row.className = "ad-row";
         const sp = document.createElement("span"); sp.textContent = meta.houseTitle || "Keep GPUPress Studio free & open source.";
-        const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer sponsored"; a.className = "btn btn-sm btn-sponsor"; a.textContent = `♥ ${meta.houseCta || "Support on Patreon"}`;
+        const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer sponsored"; a.className = "btn btn-sm btn-sponsor"; a.textContent = "♥ " + (meta.houseCta || "Support on Patreon");
         row.append(sp, a); el.append(lbl, row);
       });
     })();

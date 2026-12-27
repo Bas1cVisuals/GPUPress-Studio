@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a crash, orientation issue, encoding failure, or UI defect in GPUPress Studio.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please include `ffmpeg -version` and any relevant log lines so we can reproduce quickly.
+  - type: dropdown
+    id: version
+    attributes:
+      label: GPUPress Studio Version
+      options:
+        - v1.0.0 (Setup.exe)
+        - v1.0.0 (Portable EXE)
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU / CPU & Driver
+      placeholder: "e.g., RTX 4060 / 566.xx, or CPU-only"
+    validations:
+      required: true
+  - type: input
+    id: ffmpeg
+    attributes:
+      label: FFmpeg Version
+      placeholder: "Output of first line of `ffmpeg -version`"
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Preset / Mode Used
+      options:
+        - Adaptive Master
+        - Reel 9:16
+        - Video 16:9
+        - Turbo GPU
+        - Edit / Pro (ProRes / DNxHR)
+        - Manual Mode
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Drag in a 9:16 iPhone .MOV with -90° rotation
+        2. Select preset ...
+        3. Click Compress
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error / Log Output (Optional)
+      description: Paste any `[PLAN ERROR]`, `[GUARD]`, or `[FALLBACK]` lines shown in GPUPress.
+      render: text

@@ -1,0 +1,37 @@
+name: Feature Request
+description: Suggest a new preset, codec option, hardware encoder, or workflow improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Preset Suite
+        - Manual Encoder Controls
+        - GPU / Hardware Support (AMF, QuickSync, NVENC)
+        - Queue & File Management
+        - UI / UX
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Need
+      description: What are you trying to compress, master, or automate?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the preset, control, or behavior you'd like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context (Optional)
+      description: Sample codec/container specs, target platform limits, or screenshots.
