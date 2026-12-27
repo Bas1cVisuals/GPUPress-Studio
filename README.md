@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://bas1cvisuals.online/gpupress-studio"><strong>Website</strong></a> ·
+  <a href="https://gpupress.bas1cvisuals.online/"><strong>Website</strong></a> ·
   <a href="https://github.com/Bas1cVisuals/GPUPress-Studio/releases/latest"><strong>Download</strong></a> ·
   <a href="https://www.patreon.com/RiteshBera"><strong>Support on Patreon</strong></a> ·
   <a href="https://github.com/sponsors/Bas1cVisuals"><strong>GitHub Sponsors</strong></a>

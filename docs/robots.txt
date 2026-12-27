@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bas1cvisuals.github.io/GPUPress-Studio/sitemap.xml
+Sitemap: https://gpupress.bas1cvisuals.online/sitemap.xml
