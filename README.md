@@ -9,10 +9,18 @@
   <img src="https://img.shields.io/badge/Platform-Windows%20x64-38BDF8?style=flat-square&logo=windows&logoColor=white" alt="Windows" />
   <img src="https://img.shields.io/badge/GPU-NVIDIA%20NVENC-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="NVENC" />
   <img src="https://img.shields.io/badge/Telemetry-Zero-14161B?style=flat-square" alt="Zero Telemetry" />
+  <a href="https://www.patreon.com/RiteshBera"><img src="https://img.shields.io/badge/Patreon-Support-FF424D?style=flat-square&logo=patreon&logoColor=white" alt="Support on Patreon" /></a>
 </p>
 
 <p align="center">
   <strong>Fast, free, open-source native Rust video &amp; reel transcoder</strong> — shrink and master horizontal videos &amp; vertical Reels using your GPU without flipping orientation or losing quality.
+</p>
+
+<p align="center">
+  <a href="https://bas1cvisuals.online/gpupress-studio"><strong>Website</strong></a> ·
+  <a href="https://github.com/Bas1cVisuals/GPUPress-Studio/releases/latest"><strong>Download</strong></a> ·
+  <a href="https://www.patreon.com/RiteshBera"><strong>Support on Patreon</strong></a> ·
+  <a href="https://github.com/sponsors/Bas1cVisuals"><strong>GitHub Sponsors</strong></a>
 </p>
 
 ---
@@ -91,6 +99,16 @@ cargo build --release
 ```
 
 Output binary: `target\release\gpupress.exe`
+
+---
+
+## Support GPUPress Studio
+
+GPUPress Studio is **100% free, native Rust, and ad-free**. Back future GPU encoder presets, codecs, and updates:
+
+- **[♥ Support on Patreon (RiteshBera)](https://www.patreon.com/RiteshBera)**
+- **[♥ Sponsor @Bas1cVisuals on GitHub Sponsors](https://github.com/sponsors/Bas1cVisuals)**
+- **Star the repo** so more creators discover it
 
 ---
 

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Official GPUPress Studio Page
+    url: https://bas1cvisuals.online/gpupress-studio
+    about: Features, preset suite, and live Windows downloads on BAS1C VISUALS.
+  - name: Latest Releases
+    url: https://github.com/Bas1cVisuals/GPUPress-Studio/releases/latest
+    about: Download Setup.exe and Portable EXE builds for Windows x64.
+  - name: Support GPUPress Studio on Patreon
+    url: https://www.patreon.com/RiteshBera
+    about: Keep GPUPress Studio free, native Rust, and ad-free.
